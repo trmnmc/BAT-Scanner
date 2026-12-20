@@ -268,6 +268,77 @@ source}`. `previous`/`current` may be `null` — a missing value is **never** co
 by type, oldest/newest event, and optional per-auction daily movement). Skip the log for a run with
 `--no-history`; redirect it with `--history-out PATH` (defaults to `history.json` beside `--out`).
 
+### Top Picks (phone page, `web/picks.html`)
+
+`web/picks.html` is a one-column page for a phone. It lists the live cars most likely to close well
+under what similar cars sold for: up to 12, never padded. The map links to it ("Top picks").
+
+`scraper/picks.py` adds an additive `pick` block to each live car on every run. For a car that
+closes within 48 hours it:
+
+1. **Values the car** from same make+model sales before now. Each comp's weight depends on how close
+   its year is, how many title words it shares (rare words count more), whether its gearbox and
+   project status match, and how close its mileage is (when both are known; otherwise the low-mileage
+   class). A card says "Low miles for its age" only when the car has fewer miles than the comps that
+   state theirs.
+2. **Corrects for mileage.** Titles name mileage only when it is low, so a high-mileage car used to
+   look cheap. A per-band correction (miles per year), fitted on real sales, fixes that. Cars driven
+   7,500 to 18,000 miles a year had sold for about 72% of the old value; corrected, 96% to 108%.
+3. **Predicts the close** from the bid, the gap to the value, hours left, reserve, watchers and
+   comments (a small linear model in log space). The likely close is never below the bid.
+4. **Checks quality.** It leaves out non-USD bids, low-confidence identities, motorcycles and other
+   non-cars, projects, salvage titles, replicas, tributes, kit cars, engine swaps, modified cars,
+   unknown true mileage (TMU), and cars with too few or too scattered similar sales. The condition
+   checks read the listing details and the title ("LS1-Powered", "Modified"). A car with an untrusted
+   identity or price (identity, not a car, non-USD, no bid) gets no value at all.
+5. **Ranks.** `gap = 1 - likely_close / value`; `score = gap × sale_rate`, where `sale_rate` is the
+   measured share of similar picks that sold at all: about 99.7% with no reserve; with a reserve, 64%
+   at a gap under 25%, falling to 52% at a gap of 50% or more (a car far under its value often misses
+   its reserve). Cars with a score under `score_floor` are left out. For a reserve car the likely
+   close means "if it sells", and the card says so.
+
+The `pick` block holds `model_version, eligible, excluded[], rank, score, gap, sale_rate, value,
+value_low, value_high, n_sales, effective_sales, mileage_band, likely_close, ceiling, less_proven,
+reasons[]`. `ceiling` is 85% of the value ("15% under", before BaT's fee). `less_proven` marks a value
+under $10,000, where the backtest showed no edge. Cars outside the window carry only
+`eligible: false` and `excluded: ["not_closing_within_48h"]`. Without a valid model file, no car gets
+a `pick` block, the run adds a warning, and the page says picks are not available.
+
+**The model and its backtest.** `tools/fit_picks.py` reads every committed `data/auctions.json`
+from git history and joins each car to its sold price in `data/comps.json`, with the same code the
+pipeline runs. It fits on the first 60% of daily snapshots, chooses the score floor on the last
+quarter of those, leaves a 48-hour gap, and tests on the rest. Each test day takes its top 12
+eligible cars, sold or not. A hit is a car that sold at or under 85% of its value; a car that did not
+sell is a miss. Each car counts once. So that a pick is never graded against the same value that
+chose it, the headline numbers choose with one half of past sales and grade with the other half
+(both ways); the baselines are graded the same way. Results from the fit of 2026-12-20 (65 test
+dates, 2026-10-08 to 2026-12-15):
+
+| Selection | Per day | Hit rate | Sold above value (of those sold) |
+|---|---|---|---|
+| Top Picks | 7.5 | 51% (65% of those that sold) | 16% |
+| Opportunity Score, top 12 | 12 | 46% | 36% |
+| All no-reserve cars | — | 44% | 40% |
+| All cars | — | 27% | 46% |
+
+No-reserve picks hit 62%. Reserve picks hit 39%, mostly because 44% of them did not sell. Picks
+valued under $10,000 hit only 26% (19 cars), no better than all cars. Grading on the same sales that
+chose the picks gives 53%, which shows how much a self-graded number flatters. The tool writes the
+numbers and the full report into `scraper/picks_model.json`, and the page shows them from there.
+Refit after the comp pool grows:
+
+```bash
+python tools/fit_picks.py --write        # add --cache FILE to reuse the extracted rows
+```
+
+The tool refuses to write a model whose picks do not beat the Opportunity Score list.
+
+**Limits.** The sales data starts in June 2026, so the picks say nothing about long-term
+appreciation. Bids rise late; the "Bid" on a card is from the last daily refresh, and the page hides a
+car once it ends, so the list gets shorter during the day. Cars under $10,000 and reserve cars are the
+weakest picks. The lead over the Opportunity Score list is about 5 points, so treat the ranking as a
+filter, not a forecast. The page is a starting point for research, not advice.
+
 ## Data source
 
 BaT has no official public API. The pipeline uses:
@@ -328,7 +399,8 @@ vehicle_identity{canonical_make,canonical_model,…,confidence,ambiguity_reasons
 also carries `identity_confidence` and `match_reasons`. Stage 6B adds (scored cars only)
 `estimate{low,high,currency,confidence,model_version,comp_ids,adjustment_reasons,reserve_uncertainty}`,
 `opportunity{score,confidence,tracking,components,…}`, the filled `analysis{score,confidence,summary,
-basis,flags,updated_at}`, and a scarce `badges[]` code array — all additive (schema stays `1`).
+basis,flags,updated_at}`, and a scarce `badges[]` code array — all additive (schema stays `1`). The Top Picks
+pass adds `pick{…}` (see "Top Picks"), also additive.
 
 `enrichment` (optional, auction-level) timestamps when engagement / details were last
 successfully fetched, so the map can fade stale activity and say "Activity updated 2h ago".

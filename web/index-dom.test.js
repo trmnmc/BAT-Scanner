@@ -78,3 +78,23 @@ test("no forbidden valuation language in the page copy", () => {
     assert.ok(!text.toLowerCase().includes(w), `page copy must not say "${w}"`);
   }
 });
+
+test("the map header links to the Top Picks page", () => {
+  assert.match(markup, /<a id="picks-link"[^>]*href="picks\.html"/);
+});
+
+test("the Top Picks page loads its logic, fits a phone and respects reduced motion", () => {
+  const picks = fs.readFileSync(path.join(__dirname, "picks.html"), "utf8");
+  assert.match(picks, /<meta name="viewport" content="width=device-width, initial-scale=1/);
+  assert.match(picks, /<script src="picks\.js"><\/script>/);
+  assert.match(picks, /fetch\("\.\.\/data\/auctions\.json"/);
+  assert.match(picks, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(picks, /referrerpolicy="no-referrer"|referrerPolicy = "no-referrer"/);
+  assert.match(picks, /href="\.\/"/, "a way back to the map");
+  assert.ok(!/innerHTML\s*=\s*[^"'`]*\b(a|car|c|p)\./.test(picks), "auction text never goes through innerHTML");
+  const text = picks.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ")
+    .replace(/<[^>]+>/g, " ").toLowerCase();
+  for (const w of ["undervalued", "overpriced", "buy", "bargain", "guaranteed", "steal"]) {
+    assert.ok(!text.includes(w), `page copy must not say "${w}"`);
+  }
+});

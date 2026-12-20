@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d0f13" />
+<title>Top Picks · BaT Value Map</title>
+<style>
+  /* Same tokens as the map (web/index.html): dark canvas, JetBrains Mono, amber accent, square corners. */
+  :root {
+    color-scheme: dark;
+    --bg: #0d0f13; --panel: #13161b; --panel-2: #191d23; --line: #252a32; --line-2: #303640;
+    --ink: #e9ebef; --ink-2: #aeb4be; --muted: #7c8390;
+    --accent: #ffb000; --accent-ink: #0d0f13; --green: #27a866; --red: #e0563f; --amber2: #d9a03a;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--mono);
+               -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 1; }
+  a { color: var(--accent); }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 12px calc(24px + env(safe-area-inset-bottom)); }
+  header.top { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line);
+               display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+  .back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-2);
+          color: var(--ink-2); text-decoration: none; font-size: 12px; font-weight: 700; flex: 0 0 auto; }
+  h1 { margin: 0; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .sub { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+  #list { display: flex; flex-direction: column; gap: 14px; padding-top: 14px; }
+  .msg { padding: 24px 4px; color: var(--ink-2); font-size: 13px; line-height: 1.5; }
+  .card { background: var(--panel); border: 1px solid var(--line); }
+  .photo { display: block; aspect-ratio: 470 / 318; background: var(--panel-2); overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .body { padding: 12px 14px 14px; }
+  .row1 { display: flex; align-items: center; gap: 8px; font-size: 11px; }
+  .rank { color: var(--accent); font-weight: 700; }
+  .chip { padding: 2px 6px; border: 1px solid var(--line-2); font-weight: 700; letter-spacing: 0.04em; }
+  .chip.nr { color: var(--green); border-color: var(--green); }
+  .chip.res { color: var(--amber2); border-color: var(--amber2); }
+  .cd { margin-left: auto; color: var(--ink-2); font-weight: 700; }
+  .cd.soon { color: var(--red); }
+  .title { margin: 8px 0 10px; font-size: 16px; line-height: 1.3; font-weight: 700; }
+  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 0; }
+  .nums div { border-top: 1px solid var(--line); padding-top: 6px; }
+  .nums dt { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .nums dd { margin: 2px 0 0; font-size: 17px; font-weight: 700; }
+  .nums dd small { font-size: 11px; color: var(--muted); font-weight: 400; }
+  .nums .hl dd { color: var(--accent); }
+  .gap { margin: 12px 0 0; font-size: 13px; font-weight: 700; color: var(--green); }
+  .gap.neutral { color: var(--ink-2); }
+  .why { margin: 6px 0 0; font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+  .note { margin: 6px 0 0; font-size: 12px; color: var(--amber2); }
+  .go { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px;
+        background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; font-size: 13px; }
+  details.how { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 12px; color: var(--ink-2); }
+  details.how summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--ink); font-weight: 700; }
+  details.how p { line-height: 1.55; margin: 8px 0; }
+  .fine { font-size: 11px; color: var(--muted); line-height: 1.5; margin-top: 14px; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="./">← Map</a>
+    <div><h1>Top picks</h1><p class="sub" id="meta">Loading…</p></div>
+  </header>
+  <main id="list" aria-live="polite"><noscript><p class="msg">This page needs JavaScript.</p></noscript></main>
+  <details class="how" id="how">
+    <summary>How picks are chosen</summary>
+    <p id="how-result"></p>
+    <p>Each car that closes in the next two days is compared with similar cars that sold on Bring a
+      Trailer: same make and model, close in year, similar title words, same gearbox, and similar
+      miles per year. A small model, fitted on past auctions, predicts where the bidding will end
+      from the current bid, the time left, the reserve, and the number of watchers.</p>
+    <p>Cars are ranked on how far under similar sales they are likely to close, times the chance
+      that a car like it sells at all. Reserve cars often do not sell, and the further a reserve car
+      is under its value, the less often it sells, so they rank lower. For a reserve car the likely
+      close is what it should bring if it meets its reserve.</p>
+    <p>Left out: projects, salvage titles, replicas, tributes, kit cars, engine swaps, modified cars,
+      unknown true mileage, motorcycles and other non-cars, and cars with too few or too scattered
+      similar sales.</p>
+    <p>Bids rise late, so the current bid is not the price. The "15% under" figure is 85% of the
+      similar-sales value, before BaT's fee.</p>
+  </details>
+  <p class="fine" id="disclaimer"></p>
+</div>
+<script src="picks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var P = window.BATPicks;
+  var listEl = document.getElementById("list");
+  var metaEl = document.getElementById("meta");
+  var state = { auctions: null, scrapedMs: null, shown: null, limit: P.DEFAULT_LIMIT };
+  document.getElementById("disclaimer").textContent = P.COPY.disclaimer;
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function httpsUrl(u) { return typeof u === "string" && /^https:\/\//.test(u) ? u : null; }
+  function message(text) { listEl.replaceChildren(el("p", "msg", text)); }
+
+  function setCountdown(node, endsMs, now) {
+    node.textContent = P.countdown(endsMs, now) || "";
+    node.classList.toggle("soon", endsMs - now < 3600 * 1000);
+  }
+
+  function card(a, position, now) {
+    var c = P.cardModel(a, now);
+    var url = httpsUrl(c.url);
+    var art = el("article", "card");
+    var photo = el(url ? "a" : "div", "photo");
+    if (url) { photo.href = url; photo.target = "_blank"; photo.rel = "noopener"; photo.setAttribute("aria-label", c.title + " on BaT"); }
+    var thumb = httpsUrl(c.thumb);
+    if (thumb) {
+      var img = el("img");
+      img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer"; img.src = thumb;
+      photo.appendChild(img);
+    }
+    art.appendChild(photo);
+
+    var body = el("div", "body");
+    var row = el("div", "row1");
+    row.appendChild(el("span", "rank", "#" + position));
+    row.appendChild(el("span", "chip " + (c.noReserve ? "nr" : "res"), c.reserveLabel));
+    var cd = el("span", "cd");
+    cd.dataset.ends = String(c.endsMs);
+    setCountdown(cd, c.endsMs, now);
+    row.appendChild(cd);
+    body.appendChild(row);
+    body.appendChild(el("h2", "title", c.title));
+
+    var dl = el("dl", "nums");
+    function pair(label, value, cls, small) {
+      if (value == null) return;
+      var d = el("div", cls);
+      d.appendChild(el("dt", null, label));
+      var dd = el("dd", null, value);
+      if (small) dd.appendChild(el("small", null, small));
+      d.appendChild(dd);
+      dl.appendChild(d);
+    }
+    var age = P.ageLabel(state.scrapedMs, now);
+    pair(age ? "Bid, " + age : "Bid", c.bid);
+    pair(c.likelyLabel, c.likelyClose, "hl");
+    pair("Similar sales", c.value, null, c.nSales != null ? " (" + c.nSales + ")" : null);
+    pair("15% under", c.ceiling);
+    body.appendChild(dl);
+
+    if (c.gapLine) body.appendChild(el("p", c.gapNeutral ? "gap neutral" : "gap", c.gapLine));
+    if (c.reasons.length) body.appendChild(el("p", "why", c.reasons.join(" · ")));
+    if (c.lessProven) body.appendChild(el("p", "note", P.COPY.lessProven));
+    if (url) {
+      var go = el("a", "go", "View on BaT →");
+      go.href = url; go.target = "_blank"; go.rel = "noopener";
+      body.appendChild(go);
+    }
+    art.appendChild(body);
+    return art;
+  }
+
+  function render() {
+    if (!state.auctions) return;
+    var now = Date.now();
+    if (!state.auctions.some(function (a) { return a && a.pick; })) {
+      metaEl.textContent = state.auctions.length.toLocaleString("en-US") + " live cars scanned";
+      return message(P.COPY.unavailable);
+    }
+    var picks = P.selectPicks(state.auctions, now, state.limit);
+    var age = P.ageLabel(state.scrapedMs, now);
+    metaEl.textContent = picks.length + (picks.length === 1 ? " pick" : " picks") +
+      (age ? " · bids from " + age : "") + " · " + state.auctions.length.toLocaleString("en-US") + " cars scanned";
+    var ids = picks.map(function (a) { return a.id; }).join(",");
+    if (ids === state.shown) {
+      listEl.querySelectorAll("[data-ends]").forEach(function (n) { setCountdown(n, Number(n.dataset.ends), now); });
+      return;
+    }
+    state.shown = ids;
+    if (!picks.length) return message(P.COPY.empty);
+    listEl.replaceChildren.apply(listEl, picks.map(function (a, i) { return card(a, i + 1, now); }));
+  }
+
+  fetch("../data/auctions.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (snap) {
+      state.auctions = Array.isArray(snap.auctions) ? snap.auctions : [];
+      var t = Date.parse(snap.scraped_at);
+      state.scrapedMs = isFinite(t) ? t : null;
+      render();
+      setInterval(render, 30000);
+    })
+    .catch(function () { metaEl.textContent = ""; message(P.COPY.loadError); });
+
+  fetch("../scraper/picks_model.json", { cache: "no-cache" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (model) {
+      var note = P.methodNote(model);
+      if (note) document.getElementById("how-result").textContent = note;
+      if (model && typeof model.top_n === "number") { state.limit = model.top_n; state.shown = null; render(); }
+    })
+    .catch(function () { /* the method note is optional */ });
+})();
+</script>
+</body>
+</html>

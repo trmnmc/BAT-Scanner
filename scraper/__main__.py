@@ -25,7 +25,7 @@ import os
 import sys
 import time
 
-from . import categories, comps, enrichment_cache, history, identity, opportunity, parse, value
+from . import categories, comps, enrichment_cache, history, identity, opportunity, parse, picks, value
 from .fetch import (
     BlockedError,
     FetchError,
@@ -381,6 +381,28 @@ def run(args) -> int:
         car["analysis"] = res["analysis"]
     badge_tally = opportunity.assign_badges(scored)
 
+    # 7c. Top Picks (scraper/picks.py): value each car closing within 48 h from similar sales,
+    #     predict its close, check quality, and rank board-wide. Needs _ends_ts (dropped below).
+    #     No model file = no pick blocks and a warning (the page then says picks are unavailable).
+    pick_warnings, top_picks = [], None
+    pick_model = picks.load_model(args.picks_model or os.path.join(_repo_root(), "scraper",
+                                                                    "picks_model.json"))
+    if pick_model is None:
+        pick_warnings.append("Top Picks model missing or invalid; no picks this run.")
+    else:
+        try:
+            pick_index = picks.build_index(score_pool)
+            for car in scored:
+                car["pick"] = picks.evaluate(car, index=pick_index, model=pick_model, now=now)
+            picks.assign_ranks(scored)
+            top_picks = sorted((c for c in scored if (c.get("pick") or {}).get("rank")),
+                               key=lambda c: c["pick"]["rank"])
+        except Exception as e:       # a picks bug must never stop the daily refresh of the map
+            for car in scored:
+                car.pop("pick", None)
+            top_picks = None
+            pick_warnings.append(f"Top Picks failed ({type(e).__name__}: {e}); no picks this run.")
+
     for r in scored:
         r.pop("_ends_ts", None)
 
@@ -410,7 +432,7 @@ def run(args) -> int:
         and (r.get("enrichment") or {}).get("engagement_updated_at") != now_iso)
 
     # 8. build + validate
-    warnings = list(cache_warnings)
+    warnings = list(cache_warnings) + pick_warnings
     if parse_failures:
         warnings.append(f"{parse_failures} of {reported} board items failed to parse.")
     snapshot = build_snapshot(
@@ -445,7 +467,8 @@ def run(args) -> int:
                    harvested=harvested, valued=valued, deals=deals,
                    det_miles=det_miles, det_tmu=det_tmu, det_cond=det_cond,
                    carried=cache_stats.get("matched", 0), low_conf=low_conf, badges=badge_tally,
-                   eng_avail=engagement_available_count, eng_cached=engagement_cached_count)
+                   eng_avail=engagement_available_count, eng_cached=engagement_cached_count,
+                   top_picks=top_picks)
 
     # 8. write or fail
     if errors:
@@ -497,7 +520,7 @@ def _resolve_enrich_source(args) -> str:
 def _print_summary(*, source, reported, parsed_live, scored, targets, enriched, ended, warnings,
                    enrich_method, enrich_requests, comp_pool, harvested, valued, deals,
                    det_miles, det_tmu, det_cond, carried, low_conf, badges, eng_avail, eng_cached,
-                   wrote, out_path=None):
+                   wrote, out_path=None, top_picks=None):
     print(f"Source: {source}")
     print(f"Reported live: {reported}")
     print(f"Parsed live: {parsed_live}")
@@ -516,6 +539,9 @@ def _print_summary(*, source, reported, parsed_live, scored, targets, enriched, 
     if badges:
         glyph = {"opportunity": "💎", "trophy": "🏆", "hot": "🔥", "warning": "⚠️"}
         print("Badges: " + " · ".join(f"{glyph.get(k, k)} {k} {v}" for k, v in sorted(badges.items())))
+    if top_picks is not None:
+        head = " · ".join(c.get("title", "?") for c in top_picks[:3])
+        print(f"Top picks: {len(top_picks)} eligible" + (f" — {head}" if head else ""))
     print(f"Warnings: {len(warnings)}")
     for w in warnings:
         print(f"  - {w}")
@@ -543,6 +569,8 @@ def main(argv=None) -> int:
                    help="auction history log path (default: history.json beside --out)")
     p.add_argument("--no-history", action="store_true",
                    help="skip recording auction-change events for this run")
+    p.add_argument("--picks-model", default=None,
+                   help="Top Picks model JSON (default ./scraper/picks_model.json)")
     args = p.parse_args(argv)
     return run(args)
 

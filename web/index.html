@@ -67,6 +67,10 @@
   .search button#q-clear { background: var(--panel); color: var(--ink-2); border: 1px solid var(--line-2); border-left: 0; font-weight: 600; }
   .search button#q-clear:hover { background: var(--hover); }
   /* --- Map / List view toggle --- */
+  .picks-link { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--accent);
+                color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+                text-decoration: none; }
+  .picks-link:hover { background: var(--accent); color: var(--accent-ink); }
   .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 0; overflow: hidden; height: 32px; }
   .seg button { background: transparent; color: var(--ink-2); border: 0; padding: 0 12px; font-size: 11px; font-weight: 700;
                 letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
@@ -341,6 +345,7 @@
     .controls { order: 4; }
     /* touch targets: primary controls reach the 44px minimum on a phone */
     .search input, .search button, .seg, .seg button, select, .filters input, .filters button, .filters .fl-markers select { min-height: 44px; height: 44px; }
+    .picks-link { min-height: 44px; height: 44px; }
     #body { flex-direction: column; }
     #sidebar { flex-basis: auto; width: auto; border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; }
     details.advanced:not([open]) + .chips { margin-top: 4px; }
@@ -384,6 +389,7 @@
     <button id="q-clear" type="button">Clear</button>
   </form>
   <div class="controls">
+    <a id="picks-link" class="picks-link" href="picks.html">Top picks</a>
     <span><label for="profile">Profile</label>
       <select id="profile"><option value="me">Me</option><option value="dad">Dad</option><option value="shared">Shared</option></select></span>
     <span class="seg" role="group" aria-label="View">

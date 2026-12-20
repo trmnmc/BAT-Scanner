@@ -5,6 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const M = require("../web/map-data.js");
+const PK = require("../web/picks.js");
 
 const file = process.argv[2] || path.join(__dirname, "..", "data", "auctions.json");
 const snap = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -31,6 +32,8 @@ const rep = {
   records_with_comments: withComments,
   records_with_watchers: withWatchers,
   duplicate_chart_ids: dupIds,
+  pick_blocks: cars.filter((c) => c.pick).length,
+  picks_eligible: cars.filter((c) => c.pick && c.pick.eligible === true).length,
 };
 console.log(JSON.stringify(rep, null, 2));
 
@@ -40,8 +43,9 @@ if (active.length !== closingPts.length)
   problems.push(`active (${active.length}) != closing points (${closingPts.length})`);
 if (zeroBid !== noBidLane)
   problems.push(`zero-bid records (${zeroBid}) != no-bid lane points (${noBidLane})`);
+problems.push(...PK.checkInvariants(cars));
 if (problems.length) {
   console.error("\nFAILED:\n  - " + problems.join("\n  - "));
   process.exit(1);
 }
-console.log("\nOK: one point per active auction, zero duplicate ids, zero-bids in the no-bid lane.");
+console.log("\nOK: one point per active auction, zero duplicate ids, zero-bids in the no-bid lane, picks consistent.");

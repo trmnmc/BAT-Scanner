@@ -199,3 +199,30 @@ def test_malformed_analysis_score_type_is_warning():
     errors, warnings = validate.validate_snapshot(snap, GOOD_METRICS)
     assert errors == []
     assert any("analysis" in w for w in warnings)
+
+
+def _pick(**kw):
+    p = {"model_version": "picks.1", "eligible": True, "excluded": [], "rank": 1, "score": 0.31,
+         "value": 30000, "likely_close": 20000}
+    p.update(kw)
+    return p
+
+
+def test_wellformed_pick_passes_clean():
+    a, b = _auction(1), _auction(2)
+    a["pick"] = _pick()
+    b["pick"] = _pick(eligible=False, excluded=["not_closing_within_48h"], rank=None, score=None,
+                      value=None, likely_close=None)
+    errors, warnings = validate.validate_snapshot(_snapshot([a, b]), GOOD_METRICS)
+    assert errors == []
+    assert not any("pick" in w for w in warnings)
+
+
+def test_malformed_pick_is_warning_not_error():
+    for bad in ("x", _pick(score="0.3"), _pick(score=True), _pick(eligible=None),
+                _pick(eligible=False, rank=3), _pick(rank=0)):
+        a = _auction(1)
+        a["pick"] = bad
+        errors, warnings = validate.validate_snapshot(_snapshot([a, _auction(2)]), GOOD_METRICS)
+        assert errors == [], bad
+        assert any("pick" in w for w in warnings), bad

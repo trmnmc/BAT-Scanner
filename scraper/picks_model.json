@@ -1,0 +1,233 @@
+{
+  "model_version": "picks.1",
+  "fitted_at": "2026-12-20T06:37:43Z",
+  "window_hours": 48,
+  "score_floor": 0.2,
+  "top_n": 12,
+  "impute": {
+    "watchers_log": 6.1654,
+    "comments_log": 2.7081
+  },
+  "coefs": [
+    1.04424,
+    0.285923,
+    0.079186,
+    0.06811,
+    0.08539,
+    -0.073532,
+    -0.121706,
+    0.043216,
+    -0.025281,
+    -0.015463,
+    -0.106206,
+    0.034332,
+    0.025103
+  ],
+  "mileage_adjust": {
+    "lt3k": 0.0536,
+    "3k-7.5k": -0.0886,
+    "7.5k-12k": -0.2591,
+    "12k-18k": -0.3308,
+    "18k+": -0.3308,
+    "unknown": -0.0016
+  },
+  "sale_rate": {
+    "no_reserve": 0.997,
+    "reserve": [
+      {
+        "min_gap": 0.0,
+        "rate": 0.642
+      },
+      {
+        "min_gap": 0.25,
+        "rate": 0.578
+      },
+      {
+        "min_gap": 0.35,
+        "rate": 0.576
+      },
+      {
+        "min_gap": 0.5,
+        "rate": 0.515
+      }
+    ]
+  },
+  "backtest": {
+    "method": "Fit on the first 60% of daily snapshots (floor chosen on the last quarter of those), 48 h gap, test on the rest. Each test snapshot takes its top 12 eligible cars closing within 48 h, sold or not; each car counts once. Picks are chosen with one half of past sales and graded with the other half. A hit = sold at or under 85% of the value; no sale = a miss.",
+    "train_snapshots": 102,
+    "test_snapshots": 67,
+    "test_dates": 65,
+    "test_from": "2026-10-08T19:12:31Z",
+    "test_to": "2026-12-15T10:40:56Z",
+    "score_floor": 0.2,
+    "picks": {
+      "picks": 469,
+      "with_outcome": 366,
+      "hit_rate": 0.507,
+      "hit_rate_when_sold": 0.65,
+      "over_value_rate": 0.164,
+      "no_outcome_rate": 0.22,
+      "per_day": 7.537
+    },
+    "picks_same_pool": {
+      "picks": 343,
+      "with_outcome": 265,
+      "hit_rate": 0.534,
+      "hit_rate_when_sold": 0.691,
+      "over_value_rate": 0.117,
+      "no_outcome_rate": 0.227
+    },
+    "by_reserve": {
+      "no_reserve": {
+        "picks": 241,
+        "with_outcome": 238,
+        "hit_rate": 0.622,
+        "hit_rate_when_sold": 0.63,
+        "over_value_rate": 0.189,
+        "no_outcome_rate": 0.012
+      },
+      "reserve": {
+        "picks": 228,
+        "with_outcome": 128,
+        "hit_rate": 0.386,
+        "hit_rate_when_sold": 0.688,
+        "over_value_rate": 0.117,
+        "no_outcome_rate": 0.439
+      }
+    },
+    "by_value": {
+      "0k-10k": {
+        "picks": 19,
+        "with_outcome": 17,
+        "hit_rate": 0.263,
+        "hit_rate_when_sold": 0.294,
+        "over_value_rate": 0.529,
+        "no_outcome_rate": 0.105
+      },
+      "10k-25k": {
+        "picks": 173,
+        "with_outcome": 156,
+        "hit_rate": 0.572,
+        "hit_rate_when_sold": 0.635,
+        "over_value_rate": 0.224,
+        "no_outcome_rate": 0.098
+      },
+      "25k-50k": {
+        "picks": 116,
+        "with_outcome": 86,
+        "hit_rate": 0.586,
+        "hit_rate_when_sold": 0.791,
+        "over_value_rate": 0.035,
+        "no_outcome_rate": 0.259
+      },
+      "50k-100k": {
+        "picks": 77,
+        "with_outcome": 47,
+        "hit_rate": 0.39,
+        "hit_rate_when_sold": 0.638,
+        "over_value_rate": 0.106,
+        "no_outcome_rate": 0.39
+      },
+      "100k+": {
+        "picks": 84,
+        "with_outcome": 60,
+        "hit_rate": 0.429,
+        "hit_rate_when_sold": 0.6,
+        "over_value_rate": 0.133,
+        "no_outcome_rate": 0.286
+      }
+    },
+    "baselines": {
+      "all_cars": {
+        "picks": 14308,
+        "with_outcome": 10842,
+        "hit_rate": 0.272,
+        "hit_rate_when_sold": 0.359,
+        "over_value_rate": 0.464,
+        "no_outcome_rate": 0.242
+      },
+      "no_reserve_cars": {
+        "picks": 4569,
+        "with_outcome": 4558,
+        "hit_rate": 0.443,
+        "hit_rate_when_sold": 0.444,
+        "over_value_rate": 0.4,
+        "no_outcome_rate": 0.002
+      },
+      "opportunity_score_top": {
+        "picks": 1044,
+        "with_outcome": 1042,
+        "hit_rate": 0.455,
+        "hit_rate_when_sold": 0.456,
+        "over_value_rate": 0.356,
+        "no_outcome_rate": 0.002
+      }
+    },
+    "sample": [
+      {
+        "title": "1970 Jaguar XKE Series II Roadster",
+        "day": "2026-12-15",
+        "bid": 10000,
+        "likely_close": 37407,
+        "value": 69712,
+        "sold": 54500
+      },
+      {
+        "title": "1989 Ford Mustang GT 5.0 Convertible",
+        "day": "2026-12-15",
+        "bid": 4100,
+        "likely_close": 10837,
+        "value": 20068,
+        "sold": null
+      },
+      {
+        "title": "12k-Mile 2005 Ferrari F430 Spider",
+        "day": "2026-12-15",
+        "bid": 116430,
+        "likely_close": 143367,
+        "value": 199362,
+        "sold": 175500
+      },
+      {
+        "title": "2013 Porsche 911 Carrera Coupe",
+        "day": "2026-12-15",
+        "bid": 9600,
+        "likely_close": 30797,
+        "value": 50603,
+        "sold": 45500
+      },
+      {
+        "title": "2018 Jeep Wrangler Sport Willys Wheeler Edition",
+        "day": "2026-12-15",
+        "bid": 3500,
+        "likely_close": 13741,
+        "value": 22500,
+        "sold": null
+      },
+      {
+        "title": "2020 Mercedes-Benz Sprinter 3500XD Airstream Interstate 24GT",
+        "day": "2026-12-15",
+        "bid": 20250,
+        "likely_close": 53815,
+        "value": 88000,
+        "sold": 88500
+      },
+      {
+        "title": "1980 Porsche 911SC Targa",
+        "day": "2026-12-15",
+        "bid": 20000,
+        "likely_close": 38631,
+        "value": 63119,
+        "sold": null
+      },
+      {
+        "title": "1964 Volkswagen Type 2 Kombi 23-Window Conversion",
+        "day": "2026-12-15",
+        "bid": 12000,
+        "likely_close": 34269,
+        "value": 54500,
+        "sold": 32500
+      }
+    ]
+  }
+}

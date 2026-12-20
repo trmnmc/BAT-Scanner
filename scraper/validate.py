@@ -35,6 +35,20 @@ def _valid_listing_url(url) -> bool:
     return host == "bringatrailer.com" or host.endswith(".bringatrailer.com")
 
 
+def _pick_ok(p) -> bool:
+    """A pick block: eligible is a bool, score a number or None (never a bool), and rank an int >= 1
+    only on an eligible pick."""
+    if not isinstance(p, dict) or not isinstance(p.get("eligible"), bool):
+        return False
+    score, rank = p.get("score"), p.get("rank")
+    if score is not None and (isinstance(score, bool) or not isinstance(score, (int, float))):
+        return False
+    if rank is not None and (isinstance(rank, bool) or not isinstance(rank, int) or rank < 1
+                             or not p["eligible"]):
+        return False
+    return True
+
+
 def validate_snapshot(snapshot: dict, metrics: dict | None = None) -> tuple[list, list]:
     """Return (errors, warnings). metrics carries pre-filter counts the snapshot
     cannot show on its own (parse failures, enrichment attempts)."""
@@ -134,6 +148,10 @@ def validate_snapshot(snapshot: dict, metrics: dict | None = None) -> tuple[list
                 score = an.get("score")
                 if score is not None and (isinstance(score, bool) or not isinstance(score, (int, float))):
                     bad_analysis += 1
+    # optional Top Picks block (scraper/picks.py): absent is valid; a malformed one only warns.
+    bad_pick = sum(1 for a in auctions if "pick" in a and not _pick_ok(a["pick"]))
+    if bad_pick:
+        warnings.append(f"Malformed optional pick on {bad_pick} record(s).")
     if bad_identity:
         warnings.append(f"Malformed optional vehicle_identity on {bad_identity} record(s).")
     if bad_analysis:
