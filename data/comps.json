@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T19:14:34Z",
-  "count": 23846,
+  "generated_at": "2026-12-26T17:58:01Z",
+  "count": 23850,
   "comps": [
     {
       "id": 115117526,
@@ -335420,6 +335420,60 @@
       "canonical_model": "evora",
       "trim": "gt",
       "transmission": "manual"
+    },
+    {
+      "id": 127573969,
+      "title": "2,400-Mile 2023 BMW M8 Competition Convertible",
+      "make": "bmw",
+      "model": "m8",
+      "year": 2023,
+      "price": 88000,
+      "sold_ts": 1798143564,
+      "category_ids": [],
+      "listing_url": "https://bringatrailer.com/listing/2023-bmw-m8-competition-16/",
+      "canonical_make": "bmw",
+      "canonical_model": "m8",
+      "body_style": "convertible"
+    },
+    {
+      "id": 128517628,
+      "title": "1941 Plymouth P12 Special Deluxe Business Coupe",
+      "make": "plymouth",
+      "model": "p12",
+      "year": 1941,
+      "price": 9000,
+      "sold_ts": 1798143203,
+      "category_ids": [],
+      "listing_url": "https://bringatrailer.com/listing/1941-plymouth-p12-special-deluxe-business-coupe/",
+      "canonical_make": "plymouth",
+      "canonical_model": "p12",
+      "body_style": "coupe"
+    },
+    {
+      "id": 128851388,
+      "title": "2005 Maybach 57",
+      "make": "maybach",
+      "model": "57",
+      "year": 2005,
+      "price": 30570,
+      "sold_ts": 1798143049,
+      "category_ids": [],
+      "listing_url": "https://bringatrailer.com/listing/2005-maybach-57-13/",
+      "canonical_make": "maybach",
+      "canonical_model": "57"
+    },
+    {
+      "id": 120921338,
+      "title": "One-Family-Owned, 25k-Mile 2009 Jaguar Super V8",
+      "make": "jaguar",
+      "model": "super",
+      "year": 2009,
+      "price": 13750,
+      "sold_ts": 1798063379,
+      "category_ids": [],
+      "listing_url": "https://bringatrailer.com/listing/2009-jaguar-super-v8-10/",
+      "canonical_make": "jaguar",
+      "canonical_model": "super"
     }
   ]
 }
