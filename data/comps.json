@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T20:27:29Z",
-  "count": 24273,
+  "generated_at": "2027-01-01T20:44:33Z",
+  "count": 24281,
   "comps": [
     {
       "id": 115117526,
@@ -341427,6 +341427,118 @@
       "canonical_make": "winnebago",
       "canonical_model": "revel",
       "trim": "sport"
+    },
+    {
+      "id": 128071780,
+      "title": "1991 Land Rover Defender 110 200Tdi 5-Speed",
+      "make": "land-rover",
+      "model": "defender",
+      "year": 1991,
+      "price": 24750,
+      "sold_ts": 1798745737,
+      "category_ids": [
+        "vintage-trucks"
+      ],
+      "listing_url": "https://bringatrailer.com/listing/1991-land-rover-defender-110-175/",
+      "canonical_make": "land-rover",
+      "canonical_model": "rover",
+      "transmission": "manual"
+    },
+    {
+      "id": 128460218,
+      "title": "2006 BMW M5",
+      "make": "bmw",
+      "model": "m5",
+      "year": 2006,
+      "price": 16750,
+      "sold_ts": 1798745385,
+      "category_ids": [],
+      "listing_url": "https://bringatrailer.com/listing/2006-bmw-m5-221/",
+      "canonical_make": "bmw",
+      "canonical_model": "m5"
+    },
+    {
+      "id": 129102185,
+      "title": "21k-Mile 2016 Chevrolet Corvette Stingray Coupe 3LT",
+      "make": "chevrolet",
+      "model": "corvette",
+      "year": 2016,
+      "price": 38000,
+      "sold_ts": 1798744945,
+      "category_ids": [],
+      "listing_url": "https://bringatrailer.com/listing/2016-chevrolet-corvette-stingray-coupe-39/",
+      "canonical_make": "chevrolet",
+      "canonical_model": "corvette",
+      "body_style": "coupe"
+    },
+    {
+      "id": 129220222,
+      "title": "1960 Triumph TR3A",
+      "make": "triumph",
+      "model": "tr3a",
+      "year": 1960,
+      "price": 15000,
+      "sold_ts": 1798744485,
+      "category_ids": [],
+      "listing_url": "https://bringatrailer.com/listing/1960-triumph-tr3a-89/",
+      "canonical_make": "triumph",
+      "canonical_model": "tr3a"
+    },
+    {
+      "id": 128750721,
+      "title": "19k-Mile 1996 Chevrolet C1500 Silverado",
+      "make": "chevrolet",
+      "model": "c1500",
+      "year": 1996,
+      "price": 15806,
+      "sold_ts": 1798744421,
+      "category_ids": [],
+      "listing_url": "https://bringatrailer.com/listing/1996-chevrolet-c1500-pickup-36/",
+      "canonical_make": "chevrolet",
+      "canonical_model": "c1500"
+    },
+    {
+      "id": 127104066,
+      "title": "6.2L Vortec-Powered 1970 Chevrolet C10 CST Pickup",
+      "make": "chevrolet",
+      "model": "c10",
+      "year": 1970,
+      "price": 36001,
+      "sold_ts": 1798744380,
+      "category_ids": [
+        "vintage-trucks"
+      ],
+      "listing_url": "https://bringatrailer.com/listing/1970-chevrolet-c10-pickup-254/",
+      "canonical_make": "chevrolet",
+      "canonical_model": "c10",
+      "body_style": "pickup"
+    },
+    {
+      "id": 115403711,
+      "title": "1957 Chevrolet Bel Air Convertible 283",
+      "make": "chevrolet",
+      "model": "bel",
+      "year": 1957,
+      "price": 75000,
+      "sold_ts": 1798742778,
+      "category_ids": [],
+      "listing_url": "https://bringatrailer.com/listing/1957-chevrolet-bel-air-337/",
+      "canonical_make": "chevrolet",
+      "canonical_model": "bel-air",
+      "body_style": "convertible"
+    },
+    {
+      "id": 128290890,
+      "title": "2024 Mercedes-AMG G63",
+      "make": "mercedes-amg",
+      "model": "g63",
+      "year": 2024,
+      "price": 164000,
+      "sold_ts": 1798661550,
+      "category_ids": [],
+      "listing_url": "https://bringatrailer.com/listing/2024-mercedes-benz-g63-amg-12/",
+      "canonical_make": "mercedes-amg",
+      "canonical_model": "g63"
     }
   ]
 }
